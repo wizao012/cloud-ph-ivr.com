@@ -86,9 +86,12 @@
           error = 'メールアドレスの形式をご確認ください。';
         } else if (input.type === 'tel') {
           input.value = input.value.normalize('NFKC');
-          const digitCount = input.value.replace(/\D/g, '').length;
-          if (!/^\+?[\d\s().-]+$/.test(input.value) || digitCount < 8 || digitCount > 15) {
+          const digits = input.value.replace(/\D/g, '');
+          const domesticDigits = input.value.startsWith('+') ? digits.replace(/^810?/, '0') : digits;
+          if (!/^\+?[\d\s().-]+$/.test(input.value) || digits.length < 8 || digits.length > 15) {
             error = '電話番号を数字とハイフンなどで入力してください。';
+          } else if (/^(\d)\1+$/.test(domesticDigits) || /^0(?:50|60|70|90)0{8}$/.test(domesticDigits)) {
+            error = '現在ご利用中の電話番号をご入力ください。';
           }
         }
       }
