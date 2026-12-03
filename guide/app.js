@@ -116,6 +116,9 @@
         input.value = input.value.trim();
         if (!input.value) error = missingMessage;
         else if (input.value.length > input.maxLength) error = '入力内容が長すぎます。';
+        else if ((id === 'family-name' || id === 'given-name') && input.value.normalize('NFKC').toLowerCase().includes('richard')) {
+          error = 'ご担当者名をご確認ください。';
+        }
         else if (input.type === 'email' && (input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value))) {
           error = 'メールアドレスの形式をご確認ください。';
         } else if (input.type === 'tel') {
