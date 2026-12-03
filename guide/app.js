@@ -61,12 +61,18 @@
   function setError(id, text) {
     const field = document.getElementById(id);
     const message = document.getElementById(id + '-error');
+    const descriptions = (field.getAttribute('aria-describedby') || '').split(/\s+/)
+      .filter(description => description && description !== message.id);
     message.textContent = text;
     if (text) {
       field.setAttribute('aria-invalid', 'true');
-      field.setAttribute('aria-describedby', message.id);
+      descriptions.push(message.id);
     } else {
       field.removeAttribute('aria-invalid');
+    }
+    if (descriptions.length) {
+      field.setAttribute('aria-describedby', descriptions.join(' '));
+    } else {
       field.removeAttribute('aria-describedby');
     }
   }
