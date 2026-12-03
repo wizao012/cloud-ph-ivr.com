@@ -71,6 +71,34 @@
     }
   }
 
+  function validatePhone(input) {
+    const value = input.value.normalize('NFKC').replace(/[‐‑‒–—―−]/g, '-');
+    input.value = value;
+    const digits = value.replace(/\D/g, '');
+    if (!/^\+?[\d\s().-]+$/.test(value) || digits.length < 8 || digits.length > 15) {
+      return '電話番号を数字とハイフンなどで入力してください。';
+    }
+
+    const international = value.startsWith('+');
+    const japanese = !international || digits.startsWith('81');
+    const number = international && japanese ? digits.replace(/^810?/, '0') : digits;
+    const consecutive = '0123456789'.repeat(3).includes(number) || '9876543210'.repeat(3).includes(number);
+    if (consecutive || /^(\d)\1+$/.test(number) || /^0(?:50|60|70|80|90)0{8}$/.test(number)
+        || /^0[36](?:0{8}|12345678)$/.test(number)) {
+      return '現在ご利用中の電話番号をご入力ください。';
+    }
+
+    if (japanese) {
+      const usesElevenDigits = /^0(?:50|60|70|80|90)/.test(number);
+      if (!/^0[1-9]\d+$/.test(number) || number.length !== (usesElevenDigits ? 11 : 10)) {
+        return '電話番号を市外局番など、先頭からご入力ください。';
+      }
+    } else if (number.startsWith('0')) {
+      return '海外の電話番号は「+」に続けて国番号からご入力ください。';
+    }
+    return '';
+  }
+
   function validate() {
     let firstInvalid = null;
     for (const [id, missingMessage] of FIELD_RULES) {
@@ -85,14 +113,7 @@
         else if (input.type === 'email' && (input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value))) {
           error = 'メールアドレスの形式をご確認ください。';
         } else if (input.type === 'tel') {
-          input.value = input.value.normalize('NFKC');
-          const digits = input.value.replace(/\D/g, '');
-          const domesticDigits = input.value.startsWith('+') ? digits.replace(/^810?/, '0') : digits;
-          if (!/^\+?[\d\s().-]+$/.test(input.value) || digits.length < 8 || digits.length > 15) {
-            error = '電話番号を数字とハイフンなどで入力してください。';
-          } else if (/^(\d)\1+$/.test(domesticDigits) || /^0(?:50|60|70|90)0{8}$/.test(domesticDigits)) {
-            error = '現在ご利用中の電話番号をご入力ください。';
-          }
+          error = validatePhone(input);
         }
       }
       setError(id, error);
