@@ -101,6 +101,9 @@
       }
     } else if (number.startsWith('0')) {
       return '海外の電話番号は「+」に続けて国番号からご入力ください。';
+    } else if (number.startsWith('1') && number.length < 11) {
+      // Country code +1 requires ten digits after the country code.
+      return '電話番号は国番号・市外局番を含めて最後までご入力ください。';
     }
     return '';
   }
