@@ -99,6 +99,10 @@
       if (!/^0[1-9]\d+$/.test(number) || number.length !== (usesElevenDigits ? 11 : 10)) {
         return '電話番号を市外局番など、先頭からご入力ください。';
       }
+      // The local exchange must start at 2 for the verified 045 and 0721 areas.
+      if (/^(?:045|0721)[01]/.test(number)) {
+        return '市外局番と市内局番をご確認ください。';
+      }
     } else if (number.startsWith('0')) {
       return '海外の電話番号は「+」に続けて国番号からご入力ください。';
     } else if (number.startsWith('1') && number.length < 11) {
