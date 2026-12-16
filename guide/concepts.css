@@ -229,7 +229,34 @@
   mix-blend-mode: multiply;
 }
 .comparison-masthead {
+  position: relative;
   width: min(100%, 32.75rem);
+  container-type: inline-size;
+}
+.comparison-masthead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: inset(0 42.2% 0 0);
+}
+.comparison-masthead-badge {
+  position: absolute;
+  inset: 6% .45% 6% 58.4%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52em;
+  border-radius: .58em;
+  background: #e1ecfa;
+  color: #0a3264;
+  font-size: 3.22cqi;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+.comparison-masthead-pages {
+  padding-inline-start: .52em;
+  border-inline-start: 1px solid currentColor;
 }
 .comparison-topics-art {
   position: relative;
