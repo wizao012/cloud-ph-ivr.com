@@ -1,7 +1,29 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-quote-open data-receipt-done>
 <head>
-  <meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0057be">
+<title>お問い合わせ受付｜クラウドフォン</title>
+<meta name="description" content="クラウドフォンへのお問い合わせの受付状況をご確認いただけます。">
+<link rel="canonical" href="https://cloud-ph-ivr.com/thanks.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/social/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/social/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="CLOUD PHONE">
+<meta property="og:title" content="お問い合わせ受付｜クラウドフォン">
+<meta property="og:description" content="クラウドフォンへのお問い合わせの受付状況をご確認いただけます。">
+<meta property="og:url" content="https://cloud-ph-ivr.com/thanks.html">
+<meta property="og:image" content="https://cloud-ph-ivr.com/assets/social/favicon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/number/type.css?v=3d63f87890e4">
+<link rel="stylesheet" href="/assets/number/site.css?v=6b1aace3869f">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -18,67 +40,134 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   gtag('config', 'AW-645494467');
 </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex,follow">
-  <title>お問い合わせ完了｜CLOUD PHONE</title>
-  <meta name="description" content="CLOUD PHONEへのお問い合わせありがとうございます。内容を確認のうえ、担当者よりご連絡いたします。">
-  <link rel="canonical" href="https://cloud-ph-ivr.com/thanks.html">
-  <meta name="theme-color" content="#0058a8">
-  <meta name="application-name" content="CLOUD PHONE">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/social/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/social/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/assets/social/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/social/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:site_name" content="CLOUD PHONE">
-  <meta property="og:title" content="CLOUD PHONE｜電話の自動応答はIVRにおまかせ。">
-  <meta property="og:description" content="音声ガイダンスで用件を分け、必要な担当者へ。会社の電話受付を自動化。">
-  <meta property="og:url" content="https://cloud-ph-ivr.com/">
-  <meta property="og:image" content="https://cloud-ph-ivr.com/assets/social/cloud-phone-ivr-ogp-20261029.jpg">
-  <meta property="og:image:secure_url" content="https://cloud-ph-ivr.com/assets/social/cloud-phone-ivr-ogp-20261029.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="電話の自動応答はIVRにおまかせ。CLOUD PHONE">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CLOUD PHONE｜電話の自動応答はIVRにおまかせ。">
-  <meta name="twitter:description" content="音声ガイダンスで用件を分け、必要な担当者へ。会社の電話受付を自動化。">
-  <meta name="twitter:image" content="https://cloud-ph-ivr.com/assets/social/cloud-phone-ivr-ogp-20261029.jpg">
-  <meta name="twitter:image:alt" content="電話の自動応答はIVRにおまかせ。CLOUD PHONE">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/assets/release/fonts.c0bb24d9affc.css">
-  <link rel="stylesheet" href="/assets/release/thanks.02ccc0a2ccee.css">
+<script defer src="/assets/release/lead-tracking.f309c9cf305c.js"></script>
+<script defer src="/assets/release/thanks.4fbbefc63db1.js"></script>
+<script>
+window.addEventListener("DOMContentLoaded",function(){
+/* 既存の受付票の判定・コンバージョン処理が終わった後、個人情報を含まない選択内容を表示。 */
+(() => {
+  const $ = s => document.querySelector(s);
+  const receipt = window.CPLeadTracking?.readReceipt();
+  const success = document.body.dataset.receiptState === 'success';
+  const replay = $('.rx-print');
+  if (success) $('#thanks-status').textContent = 'お問い合わせありがとうございます。';
+  if (!success) {
+    $('#thanks-title').textContent = 'お問い合わせについて';
+    $('#thanks-message').textContent = 'トップページで番号を選び、お問い合わせください。';
+    $('.rx-brand-stage').textContent = 'お問い合わせ';
+    document.title = 'お問い合わせ｜クラウドフォン';
+  } else if (receipt?.form_id === 'number_quote') {
+    let selection;
+    try { selection = JSON.parse(sessionStorage.getItem('cp_quote_receipt')); } catch {}
+    if (selection?.id === receipt.submission_id) {
+      $('.rx-final-line').textContent = selection.label;
+      $('.rx-qty').textContent = selection.qty;
+      $('.rx-final-conditions').hidden = false;
+      if (selection.keep) $('#thanks-status').textContent = '番号の引き継ぎについてのご相談を受け付けました。';
+    }
+  }
+  const reprint = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+    const roll = $('.rx-roll');
+    if (!roll.animate) return;
+    roll.getAnimations().forEach(a => a.cancel());
+    roll.animate([{transform:'translateY(-90%)'},{transform:'translateY(-47%)',offset:.41},
+      {transform:'translateY(-46%)',offset:.45},{transform:'none'}], {duration:475,easing:'cubic-bezier(.31,.4,.33,1)'});
+    $('.rx-success').animate([{opacity:0,transform:'scale(.6)'},{transform:'scale(1.08)',opacity:1,offset:.67},{transform:'none',opacity:1}],{duration:350,delay:185,fill:'backwards'});
+    $('.rx-tick').animate([{strokeDasharray:'1',strokeDashoffset:1},{strokeDasharray:'1',strokeDashoffset:0}],{duration:315,delay:320,fill:'backwards'});
+    $('.rx-rays').animate([{opacity:0,transform:'scale(.83)'},{opacity:1,transform:'none'}],{duration:290,delay:470,fill:'backwards'});
+  };
+  replay.addEventListener('click',reprint);
+  if (success) reprint();
+})();
+});
+</script>
 </head>
-<body data-receipt-state="pending">
+<body class="top" data-concept="roll">
 <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LD757J3"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LD757J3" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-  <header class="thanks-header">
-    <a class="thanks-logo" href="/" aria-label="CLOUD PHONE トップページへ">
-      <img decoding="async" src="/assets/release/cloud-phone-logo.2f943c9b2139.webp" width="206" height="40" alt="CLOUD PHONE">
-    </a>
-    <p>電話自動応答・IVR</p>
-  </header>
+<div id="lp" class="l-wrapper">
+ <header class="brand-nav">
+  <div class="brand-row">
+    <a class="brand-logo" href="/"><img src="/assets/release/cloud-phone-logo.195b698e5b48.png" alt="CLOUD PHONE presented by Wiz" width="1044" height="252"></a>
+    <div class="rx-brand-stage">受付状況</div>
+  </div>
+ </header>
+ <main class="abtest">
+  <section id="pitch" class="pitch rx" data-phase="end" aria-labelledby="thanks-title">
+   <svg class="rx-icons" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <symbol id="rx-japan" viewBox="0 0 62 50">
+   <g fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.1">
+    <path d="m45.8 2 4.3 3.2 5.5 2.2 3.6-1.7-1.3 3.1 2.1 1.4-3.8 1.4-2.3-.3-2.7 3.1-5.5-3.9-2.1 1 1.3 2.4-3-.8-.6-2.2 2.9-2.1z"/>
+    <path d="m41.6 15.1 2.1 1 1.6-1.3 2.4 3.5-.5 2.4-2.5 2.8-.6 4-2.4 2.6.4 2.7-2.6 1.9.4-2.6-2.1.1-1.2 2.5-1.5-.5-.6 1.7-2.8-.5-2.3 1.2-2.3-.6.5 2-2.6 2.1-2.8-2.3 1.5-3-4.2-1.1-3.1 1.2-3.5-.3-2.1 2.1-1.8-1.3 1.7-2.3 4.9-2.3 7.8-.1 1.4-1.6 1.7 1 3.4-1.4.8-3.5 2.6-.9-1.7 3.4 3.6-.9 4.4-4.3 1.4-4.5z"/>
+    <path d="m14.3 38 4.5-2.2 2.3 1.2-1.5 1.3-1 2.3-2-1-3.9 2.2-.7-2.4zM4.3 36.5l1.7.8 1.4-1.5 3 1.3-.2 3.1-2.3 2.2-1.4 3.1-3.3-.2.9-2.9-1.7-2.1.1-2.6z"/>
+    <path d="M23 43.3h9.5l2-2" fill="none" opacity=".44"/>
+    <path d="m28.7 46.9 1.9-1.6 1.4.2-1.8 1.9zM24.2 48h.5"/>
+   </g>
+   <path fill="#ff503f" stroke="#fff" stroke-width="1.25" d="M17 26.6C15.2 24.8 8.1 18.3 8.1 12.9a8.9 8.9 0 0 1 17.8 0c0 5.4-7.1 11.9-8.9 13.7Z"/>
+   <circle fill="#fff" cx="17" cy="12.9" r="3.4"/>
+  </symbol>
+  <symbol id="rx-device" viewBox="0 0 24 24"><rect x="5" y="1.9" width="14" height="20.2" rx="2.65"/><path d="M10 18.7h4"/></symbol>
+  <symbol id="rx-pen" viewBox="0 0 24 24"><path d="m4 15-1.25 6.25L9 20 21 8q1.8-2 0-4l-1-1q-2-1.8-4 0ZM13.8 5.5l4.7 4.8M4.4 15.1l4.5 4.5"/></symbol>
+  <symbol id="rx-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" stroke-width="2.8"/></symbol>
+  <symbol id="rx-minus" viewBox="0 0 24 24"><path d="M4 12h16" stroke-width="2.8"/></symbol>
+  <symbol id="rx-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M5.5 17H4a2 2 0 0 1-2-2v-4.5A2.5 2.5 0 0 1 4.5 8h15a2.5 2.5 0 0 1 2.5 2.5V15a2 2 0 0 1-2 2h-1.5M6 14h12v7H6zM17 11h1"/></symbol>
+  <symbol id="rx-bill" viewBox="0 0 24 24"><path d="M4.5 2.7 7 4.5l2.5-1.8L12 4.5l2.5-1.8L17 4.5l2.5-1.8v18.6L17 19.5l-2.5 1.8-2.5-1.8-2.5 1.8L7 19.5l-2.5 1.8zM8.5 9h7m-7 3.6h7m-7 3.6h3"/></symbol>
+  <symbol id="rx-check" viewBox="0 0 24 24"><path d="m4.8 12.1 4.7 4.7L19.8 6.5" stroke-width="2.9"/></symbol>
+  <symbol id="rx-firm" viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h10v18m0-12h4v12M8 7h1m2.5 0h.5M8 11h1m2.5 0h.5M8 15h1"/></symbol>
+  <symbol id="rx-user" viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="rx-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
 
-  <main class="thanks-main">
-    <section class="thanks-card" aria-labelledby="thanks-title">
-      <div class="thanks-check" aria-hidden="true"><span></span></div>
-      <p class="thanks-context">30日間無料トライアル・導入のご相談</p>
-      <h1 id="thanks-title">お問い合わせ<span>ありがとうございます</span></h1>
-      <p class="thanks-status" id="thanks-status">送信が完了しました</p>
-      <p class="thanks-message" id="thanks-message">内容を確認のうえ、<span>担当者よりご連絡いたします。</span></p>
-      <p class="thanks-reference" id="thanks-reference" hidden></p>
-      <div class="thanks-actions">
-        <a class="thanks-home" href="/">トップページへ戻る</a>
+ </defs></svg>
+   <div class="rx-stage">
+    <div class="rx-mount" role="region" aria-label="お問い合わせの受付状況">
+   <div class="rx-press">
+    <div class="rx-housing">
+     <div class="rx-body">
+      <div class="rx-face">
+       <span class="rx-bulb" aria-hidden="true"></span>
+       <span class="rx-name" aria-hidden="true">CLOUD PHONE</span>
+       <span class="rx-gills" aria-hidden="true"></span>
+       <button type="button" class="rx-print" title="レシートをもう一度表示" aria-label="レシートの印字をもう一度見る"><svg class="rx-i" viewBox="0 0 24 24" aria-hidden="true"><use href="#rx-print"></use></svg></button>
       </div>
-    </section>
-  </main>
-
-  <footer class="thanks-footer"><small>© CLOUD PHONE</small></footer>
-  <script src="/assets/release/lead-tracking.f309c9cf305c.js" defer></script>
-  <script src="/assets/release/thanks.4fbbefc63db1.js" defer></script>
+      <div class="rx-slot"></div>
+     </div>
+    </div>
+    <div class="rx-mouth">
+     <div class="rx-roll">
+      <div class="rx-paper">
+       <div class="rx-wash" aria-hidden="true"></div>
+       <section class="rx-finished" aria-labelledby="thanks-title">
+        <svg class="rx-success" aria-hidden="true" viewBox="0 0 206 117" fill="none">
+         <g class="rx-rays" stroke-linecap="round" stroke-width="5.5">
+          <path stroke="#0087f6" d="M27 49 13 45m168-16 11-7M31 82l-8 5m152-11 14 5"/>
+          <path stroke="#f4b500" d="m44 22-8-11m133 82 5 8M35 94l-3 4m145-46 16-1"/>
+          <path stroke="#06b496" d="m164 17 2-5M41 67l-2 1"/>
+         </g>
+         <circle cx="103" cy="58" r="56" fill="#d7f8f2"/>
+         <circle cx="103" cy="59" r="46" fill="#048878"/>
+         <circle cx="103" cy="56" r="46" fill="#00a98e"/>
+         <path class="rx-tick" pathLength="1" d="m80 56 16 16 31-33" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <h1 id="thanks-title">送信完了</h1>
+        <p id="thanks-status" class="rx-thanks">お問い合わせありがとうございます。</p>
+        <div class="rx-final-conditions" hidden><span class="rx-final-line"></span><span>スマホ <b class="rx-qty"></b>台</span></div>
+        <div class="rx-proof">
+         <p id="thanks-message">担当者より1〜2営業日以内に<br>お電話またはメールでご連絡します。</p>
+        </div>
+        <div class="rx-stripes" aria-hidden="true"></div>
+       </section>
+      </div>
+     </div>
+    </div>
+    <p class="rx-terms" hidden></p>
+   </div>
+  </div>
+    <div class="rx-done"><a class="rx-reset" href="/">番号選択に戻る</a></div>
+   </div>
+  </section>
+ </main>
+</div>
 </body>
 </html>
